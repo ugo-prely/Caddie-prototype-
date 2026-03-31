@@ -1,0 +1,14 @@
+/* COMPONENT — avatar.css */
+.avatar { display:inline-block; border-radius:50%; object-fit:cover; border:2px solid rgba(134,239,172,0.3); background:var(--mid); transition:transform 0.3s,box-shadow 0.3s; }
+.avatar:hover{ transform:scale(1.05); box-shadow:0 0 0 5px rgba(134,239,172,0.12); }
+.avatar-sm{ width:36px; height:36px; }
+.avatar-md{ width:56px; height:56px; }
+.avatar-lg{ width:80px; height:80px; }
+.avatar-xl{ width:120px;height:120px;}
+.avatar-initials{ display:inline-flex;align-items:center;justify-content:center;border-radius:50%;background:linear-gradient(135deg,var(--green-dark),var(--green));color:#fff;font-family:'Outfit',sans-serif;font-weight:700; }
+.avatar-initials.avatar-sm{width:36px;height:36px;font-size:13px}
+.avatar-initials.avatar-md{width:56px;height:56px;font-size:18px}
+.avatar-initials.avatar-lg{width:80px;height:80px;font-size:26px}
+.avatar-group{ display:flex;align-items:center; }
+.avatar-group .avatar{ margin-left:-10px;border:2px solid var(--dark2); }
+.avatar-group .avatar:first-child{ margin-left:0; }

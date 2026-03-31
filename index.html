@@ -1,0 +1,1000 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>Caddie — Golf Intelligence</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Caddie — GPS, vent, scorecard Flash, stats avancées et réservation de parcours.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=DM+Serif+Display&display=swap">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <!-- Typeform embed -->
+  <script src="//embed.typeform.com/next/embed.js"></script>
+</head>
+<body>
+
+  <! BARRE DE PROGRESSION >
+  <div class="progress-bar" id="progress-bar"></div>
+
+  <! MOBILE BOTTOM NAV >
+  <nav class="mobile-nav">
+    <a href="#hero"      class="mnav-item" data-label="Home">  <i class="fas fa-home"></i></a>
+    <a href="#scorecard" class="mnav-item" data-label="Score"> <i class="fas fa-clipboard-list"></i></a>
+    <a href="#stats"     class="mnav-item" data-label="Stats"> <i class="fas fa-chart-line"></i></a>
+    <a href="#clubs"     class="mnav-item" data-label="Bag">   <i class="fas fa-golf-ball"></i></a>
+    <a href="#discover"  class="mnav-item" data-label="Find">  <i class="fas fa-map-location-dot"></i></a>
+  </nav>
+
+  <! NAVBAR — logo + sommaire uniquement>
+  <nav class="navbar" id="navbar">
+    <div class="nav-logo"><span>CADDIE</span></div>
+    <div class="nav-right">
+      <a href="https://leclub-golf.com/fr/green-fees/" target="_blank" class="nav-ext">
+        <i class="fas fa-ticket"></i> Book
+      </a>
+      <a href="#scorecard" class="nav-cta">Start Round</a>
+      <button class="sommaire-btn" id="sommaire-btn" aria-label="Menu">
+        <span class="sb-icon">
+          <span></span><span></span><span></span>
+        </span>
+        <span class="sb-label" id="sb-label">Menu</span>
+      </button>
+    </div>
+  </nav>
+
+  <! SOMMAIRE OVERLAY >
+  <div class="sommaire-overlay" id="sommaire-overlay">
+    <div class="sommaire-inner">
+
+      <div class="sommaire-header">
+        <span class="sommaire-logo">CADDIE</span>
+        <button class="sommaire-close" onclick="closeSommaire()">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+
+      <nav class="sommaire-nav">
+        <div class="sommaire-section">
+          <span class="sommaire-section-label">Navigate</span>
+          <a href="#hero"       class="sommaire-link" onclick="closeSommaire()"><span class="sl-num">00</span><span class="sl-title">Home</span><i class="fas fa-arrow-right"></i></a>
+          <a href="#telemetry"  class="sommaire-link" onclick="closeSommaire()"><span class="sl-num">01</span><span class="sl-title">Course & Telemetry</span><i class="fas fa-arrow-right"></i></a>
+          <a href="#scorecard"  class="sommaire-link" onclick="closeSommaire()"><span class="sl-num">02</span><span class="sl-title">Flash Scorecard</span><i class="fas fa-arrow-right"></i></a>
+          <a href="#stats"      class="sommaire-link" onclick="closeSommaire()"><span class="sl-num">03</span><span class="sl-title">Advanced Stats</span><i class="fas fa-arrow-right"></i></a>
+          <a href="#clubs"      class="sommaire-link" onclick="closeSommaire()"><span class="sl-num">04</span><span class="sl-title">My Bag</span><i class="fas fa-arrow-right"></i></a>
+          <a href="#discover"   class="sommaire-link" onclick="closeSommaire()"><span class="sl-num">05</span><span class="sl-title">Discover</span><i class="fas fa-arrow-right"></i></a>
+          <a href="#profile" class="sommaire-link" onclick="closeSommaire()"><span class="sl-num">06</span><span class="sl-title">My Profile</span><i class="fas fa-arrow-right"></i></a>
+        </div>
+        <div class="sommaire-section">
+          <span class="sommaire-section-label">Quick Links</span>
+          <a href="https://leclub-golf.com/fr/green-fees/" target="_blank" class="sommaire-ext" onclick="closeSommaire()"><i class="fas fa-ticket"></i> Book Green Fee</a>
+          <a href="https://www.google.com/maps/search/golf+course" target="_blank" class="sommaire-ext" onclick="closeSommaire()"><i class="fas fa-map-location-dot"></i> Find a Course</a>
+          <a href="https://www.windy.com" target="_blank" class="sommaire-ext" onclick="closeSommaire()"><i class="fas fa-wind"></i> Wind Forecast</a>
+          <a href="https://www.randa.org" target="_blank" class="sommaire-ext" onclick="closeSommaire()"><i class="fas fa-book-open"></i> Rules of Golf</a>
+        </div>
+      </nav>
+
+      <div class="sommaire-cta">
+        <a href="#scorecard" class="hbtn-primary" onclick="closeSommaire()">Start Round →</a>
+      </div>
+
+      <div class="sommaire-footer">© 2026 Caddie · Made with Le Wagon</div>
+    </div>
+  </div>
+
+  <!HERO >
+  <section id="hero" class="hero-section">
+    <div class="hero-frame">
+      <img src="images/background.jpg" alt="Golf course" class="hero-img" width="960" height="500" fetchpriority="high">
+      <div class="hero-veil"></div>
+      <div class="hero-veil-bottom"></div>
+      <div class="hero-badge"><span class="live-dot"></span><span>2026 Season</span></div>
+      <div class="hero-body">
+        <div class="eyebrow">
+          <span class="eyebrow-rule"></span>
+          <span class="eyebrow-text">Golf Intelligence</span>
+          <span class="eyebrow-rule"></span>
+        </div>
+        <h1 class="hero-title">Play smarter.<br>Every shot.</h1>
+        <p class="hero-sub">GPS · Wind · Flash Score · Stats · Club AI</p>
+        <div class="hero-btns">
+          <a href="#scorecard" class="hbtn-primary">Start Scorecard</a>
+          <a href="#telemetry" class="hbtn-ghost">Open Course Map</a>
+        </div>
+      </div>
+      <div class="hero-bar">
+        <div class="hbar-stat"><span class="hbar-num">18</span><span class="hbar-lbl">Holes</span></div>
+        <div class="hbar-sep"></div>
+        <div class="hbar-stat"><span class="hbar-num">GPS</span><span class="hbar-lbl">Precision</span></div>
+        <div class="hbar-sep"></div>
+        <div class="hbar-stat"><span class="hbar-num">50+</span><span class="hbar-lbl">Stats tracked</span></div>
+        <div class="hbar-sep"></div>
+        <div class="hbar-stat"><span class="hbar-num"><span class="live-dot sm"></span> Live</span><span class="hbar-lbl">Wind & weather</span></div>
+        <div class="hbar-flex"></div>
+        <a href="https://www.windy.com" target="_blank" class="hbar-link"><i class="fas fa-wind"></i> Wind</a>
+        <a href="https://leclub-golf.com/fr/green-fees/" target="_blank" class="hbar-link"><i class="fas fa-ticket"></i> Book</a>
+        <a href="https://www.google.com/maps/search/golf+course" target="_blank" class="hbar-link"><i class="fas fa-map-location-dot"></i> Maps</a>
+      </div>
+    </div>
+  </section>
+
+  <!TOC>
+  <section id="toc" class="section-toc">
+    <div class="container">
+      <div class="toc-header">
+        <span class="rule"></span><span class="rule-label">Navigate Caddie</span><span class="rule"></span>
+      </div>
+      <div class="toc-grid">
+        <a href="#telemetry" class="toc-card reveal">
+          <div class="toc-img" style="background-image:url('images/photo1.jpg')"><span class="toc-icon"><i class="fas fa-map-marked-alt"></i></span></div>
+          <div class="toc-body"><span class="toc-num">01</span><h3>Course & Telemetry</h3><p>GPS hole maps, distances, wind overlay and live flag positions.</p><span class="toc-arr"><i class="fas fa-arrow-right"></i></span></div>
+        </a>
+        <a href="#scorecard" class="toc-card reveal">
+          <div class="toc-img" style="background-image:url('images/photo2.jpg')"><span class="toc-icon"><i class="fas fa-clipboard-list"></i></span></div>
+          <div class="toc-body"><span class="toc-num">02</span><h3>Flash Scorecard</h3><p>Score in one tap. Flash mode · Hole-by-hole · Front & back 9 live totals.</p><span class="toc-arr"><i class="fas fa-arrow-right"></i></span></div>
+        </a>
+        <a href="#stats" class="toc-card reveal">
+          <div class="toc-img" style="background-image:url('images/photo3.jpg')"><span class="toc-icon"><i class="fas fa-chart-line"></i></span></div>
+          <div class="toc-body"><span class="toc-num">03</span><h3>Advanced Stats</h3><p>GIR, putts, fairways hit, scoring average and performance trends.</p><span class="toc-arr"><i class="fas fa-arrow-right"></i></span></div>
+        </a>
+        <a href="#clubs" class="toc-card reveal">
+          <div class="toc-img" style="background-image:url('images/photo4.jpg')"><span class="toc-icon"><i class="fas fa-golf-ball"></i></span></div>
+          <div class="toc-body"><span class="toc-num">04</span><h3>My Bag</h3><p>Clubs, balls and AI recommendations tailored to shot conditions.</p><span class="toc-arr"><i class="fas fa-arrow-right"></i></span></div>
+        </a>
+        <a href="#discover" class="toc-card reveal">
+          <div class="toc-img" style="background-image:url('images/photo5.jpg')"><span class="toc-icon"><i class="fas fa-map-location-dot"></i></span></div>
+          <div class="toc-body"><span class="toc-num">05</span><h3>Discover</h3><p>Find courses, book green fees, check competitions and weather near you.</p><span class="toc-arr"><i class="fas fa-arrow-right"></i></span></div>
+        </a>
+        <a href="#gallery" class="toc-card reveal">
+          <div class="toc-img" style="background-image:url('images/photo6.jpg')"><span class="toc-icon"><i class="fas fa-images"></i></span></div>
+          <div class="toc-body"><span class="toc-num">06</span><h3>Gallery</h3><p>Course photography and moments from the round.</p><span class="toc-arr"><i class="fas fa-arrow-right"></i></span></div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!TELEMETRY>
+  <section id="telemetry" class="section-telemetry">
+    <div class="container">
+      <div class="section-header light">
+        <span class="section-tag">Live GPS</span>
+        <h2>Course & Telemetry</h2>
+      </div>
+      <div class="hole-selector">
+        <button class="hbtn active" onclick="selectHole(this,1)">1</button>
+        <button class="hbtn" onclick="selectHole(this,2)">2</button>
+        <button class="hbtn" onclick="selectHole(this,3)">3</button>
+        <button class="hbtn" onclick="selectHole(this,4)">4</button>
+        <button class="hbtn" onclick="selectHole(this,5)">5</button>
+        <button class="hbtn" onclick="selectHole(this,6)">6</button>
+        <button class="hbtn" onclick="selectHole(this,7)">7</button>
+        <button class="hbtn" onclick="selectHole(this,8)">8</button>
+        <button class="hbtn" onclick="selectHole(this,9)">9</button>
+        <button class="hbtn" onclick="selectHole(this,10)">10</button>
+        <button class="hbtn" onclick="selectHole(this,11)">11</button>
+        <button class="hbtn" onclick="selectHole(this,12)">12</button>
+        <button class="hbtn" onclick="selectHole(this,13)">13</button>
+        <button class="hbtn" onclick="selectHole(this,14)">14</button>
+        <button class="hbtn" onclick="selectHole(this,15)">15</button>
+        <button class="hbtn" onclick="selectHole(this,16)">16</button>
+        <button class="hbtn" onclick="selectHole(this,17)">17</button>
+        <button class="hbtn" onclick="selectHole(this,18)">18</button>
+      </div>
+      <div class="tele-layout">
+        <div class="tele-map-card">
+          <div class="tele-map-head">
+            <div>
+              <div class="tele-hole-name" id="map-hole-title">Hole 1</div>
+              <div class="tele-hole-sub"  id="map-hole-sub">Par 4 — 387 yds</div>
+            </div>
+            <a href="https://www.google.com/maps/search/golf+course" target="_blank" class="btn-ghost btn-sm"><i class="fas fa-map-location-dot"></i> Maps</a>
+          </div>
+          <div class="hole-map-svg">
+            <svg viewBox="0 0 320 200" xmlns="http://www.w3.org/2000/svg">
+              <defs><marker id="arr" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto"><polygon points="0 0,8 3,0 6" fill="#38bdf8"/></marker></defs>
+              <path d="M30,170 Q80,160 120,130 Q160,100 180,70 Q200,45 240,35" stroke="#14532d" stroke-width="58" fill="none" stroke-linecap="round" opacity="0.2"/>
+              <path d="M30,170 Q80,160 120,130 Q160,100 180,70 Q200,45 240,35" stroke="#86efac" stroke-width="36" fill="none" stroke-linecap="round" opacity="0.18"/>
+              <path d="M30,170 Q80,160 120,130 Q160,100 180,70 Q200,45 240,35" stroke="#86efac" stroke-width="1.5" fill="none" stroke-dasharray="6,4" opacity="0.55"/>
+              <ellipse cx="150" cy="118" rx="13" ry="8" fill="#fbbf24" opacity="0.7"/>
+              <ellipse cx="215" cy="58"  rx="9"  ry="6" fill="#fbbf24" opacity="0.7"/>
+              <ellipse cx="95"  cy="148" rx="17" ry="10" fill="#38bdf8" opacity="0.55"/>
+              <circle cx="30" cy="170" r="5" fill="#fff" opacity="0.85"/>
+              <text x="30" y="185" fill="#fff" font-size="8" text-anchor="middle" opacity="0.5" font-family="sans-serif">Tee</text>
+              <ellipse cx="240" cy="35" rx="19" ry="13" fill="#86efac" opacity="0.9"/>
+              <line x1="240" y1="22" x2="240" y2="11" stroke="white" stroke-width="1.5"/>
+              <polygon points="240,11 251,15 240,19" fill="#ef4444"/>
+              <line x1="272" y1="162" x2="294" y2="143" stroke="#38bdf8" stroke-width="2" marker-end="url(#arr)"/>
+              <text x="291" y="174" fill="#38bdf8" font-size="9" text-anchor="middle" font-family="sans-serif" id="svg-wind-speed">12 mph</text>
+              <text x="291" y="184" fill="#38bdf8" font-size="8" text-anchor="middle" font-family="sans-serif" id="svg-wind-dir">NW</text>
+            </svg>
+          </div>
+          <div class="map-legend">
+            <span><em class="ld green"></em>Fairway</span>
+            <span><em class="ld yellow"></em>Bunker</span>
+            <span><em class="ld blue"></em>Water</span>
+            <span><em class="ld red"></em>Flag</span>
+          </div>
+        </div>
+        <div class="tele-panels">
+          <div class="tele-panel reveal"><div class="tp-icon"><i class="fas fa-ruler-horizontal"></i></div><div class="tp-data"><span class="tp-val" id="t-dist">218</span><span class="tp-lbl">yds to pin</span></div></div>
+          <div class="tele-panel reveal"><div class="tp-icon wind"><i class="fas fa-wind"></i></div><div class="tp-data"><span class="tp-val" id="t-wind">12 mph</span><span class="tp-lbl">NW headwind</span></div></div>
+          <div class="tele-panel reveal"><div class="tp-icon elev"><i class="fas fa-mountain"></i></div><div class="tp-data"><span class="tp-val" id="t-elev">+8 ft</span><span class="tp-lbl">elevation</span></div></div>
+          <div class="tele-panel hl reveal"><div class="tp-icon club"><i class="fas fa-golf-ball"></i></div><div class="tp-data"><span class="tp-val" id="t-club">3-Wood</span><span class="tp-lbl">recommended club</span></div></div>
+          <div class="tele-panel reveal"><div class="tp-icon temp"><i class="fas fa-thermometer-half"></i></div><div class="tp-data"><span class="tp-val">18°C</span><span class="tp-lbl">feels like 16°C</span></div></div>
+          <div class="tele-panel reveal"><div class="tp-icon flag"><i class="fas fa-flag"></i></div><div class="tp-data"><span class="tp-val" id="t-flag">Back</span><span class="tp-lbl">flag position</span></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!SCORECARD — FLASH MODE>
+  <section id="scorecard" class="section-scorecard">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Track your round</span>
+        <h2>Digital Scorecard</h2>
+      </div>
+
+      <!Mode switcher>
+      <div class="mode-switch">
+        <button class="mode-btn active" id="btn-flash" onclick="setMode('flash')">
+          <i class="fas fa-bolt"></i> Flash Mode
+        </button>
+        <button class="mode-btn" id="btn-detail" onclick="setMode('detail')">
+          <i class="fas fa-table"></i> Full Table
+        </button>
+      </div>
+
+      <div class="sc-wrapper">
+        <div class="sc-meta">
+          <div class="sc-meta-item"><span class="sc-lbl">Course</span><input class="sc-input" id="sc-course" type="text" value="Royal Lille GC"></div>
+          <div class="sc-meta-item"><span class="sc-lbl">Date</span><span class="sc-val" id="sc-date">—</span></div>
+          <div class="sc-meta-item"><span class="sc-lbl">Handicap</span><input class="sc-input" id="sc-hcp" type="number" value="12" min="0" max="54"></div>
+          <div class="sc-meta-item"><span class="sc-lbl">Total</span><span class="sc-val total" id="sc-total">—</span></div>
+          <div class="sc-meta-item"><span class="sc-lbl">vs Par</span><span class="sc-val" id="sc-vspar">—</span></div>
+        </div>
+
+        <! FLASH MODE — saisie en 1 clic style Spider Golf >
+        <div id="flash-mode" class="flash-grid">
+          <! generated by JS >
+        </div>
+
+        <!FULL TABLE MODE>
+        <div id="detail-mode" style="display:none">
+          <div class="sc-hint" id="sc-hint"><i class="fas fa-pen"></i> Tap a score to start your round</div>
+          <div class="sc-scroll">
+            <table class="sc-table">
+              <thead><tr><th>Hole</th><th>Par</th><th>Yds</th><th>HCP</th><th>Score</th><th>+/−</th></tr></thead>
+              <tbody id="sc-body"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="sc-summary" id="sc-summary" style="display:none">
+          <div class="sum-item"><span>Front 9</span><strong id="sum-front">—</strong></div>
+          <div class="sum-item"><span>Back 9</span><strong id="sum-back">—</strong></div>
+          <div class="sum-item"><span>Total</span><strong id="sum-total">—</strong></div>
+          <div class="sum-item"><span>vs Par</span><strong id="sum-vspar">—</strong></div>
+        </div>
+
+        <div class="sc-actions">
+          <button class="btn-ghost btn-sm" onclick="resetScores()"><i class="fas fa-redo"></i> Reset</button>
+          <button class="btn-outline btn-sm" onclick="exportRound()"><i class="fas fa-share-alt"></i> Share</button>
+          <button class="btn-green btn-sm" onclick="saveRound()"><i class="fas fa-save"></i> Save Round</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!STATS AVANCÉES — Spider Golf inspired >
+  <section id="stats" class="section-stats">
+    <div class="container">
+      <div class="section-header light">
+        <span class="section-tag">Performance</span>
+        <h2>Advanced Stats</h2>
+      </div>
+
+      <div class="stats-kpi">
+        <div class="kpi-card reveal">
+          <div class="kpi-icon"><i class="fas fa-bullseye"></i></div>
+          <div class="kpi-val" id="stat-avg">—</div>
+          <div class="kpi-lbl">Scoring Average</div>
+        </div>
+        <div class="kpi-card reveal">
+          <div class="kpi-icon gir"><i class="fas fa-circle-check"></i></div>
+          <div class="kpi-val" id="stat-gir">—%</div>
+          <div class="kpi-lbl">GIR (Green in Regulation)</div>
+        </div>
+        <div class="kpi-card reveal">
+          <div class="kpi-icon putt"><i class="fas fa-location-crosshairs"></i></div>
+          <div class="kpi-val" id="stat-putts">—</div>
+          <div class="kpi-lbl">Avg Putts / Hole</div>
+        </div>
+        <div class="kpi-card reveal">
+          <div class="kpi-icon fair"><i class="fas fa-road"></i></div>
+          <div class="kpi-val" id="stat-fairways">—%</div>
+          <div class="kpi-lbl">Fairways Hit</div>
+        </div>
+      </div>
+
+      <!Stats par catégorie>
+      <div class="stats-breakdown">
+        <div class="stats-col">
+          <div class="stats-col-title">Score breakdown</div>
+          <div class="breakdown-row">
+            <span class="br-label"><span class="br-dot eagle"></span>Eagles</span>
+            <div class="br-bar-wrap"><div class="br-bar eagle-bar" id="bar-eagle"></div></div>
+            <span class="br-count" id="cnt-eagle">0</span>
+          </div>
+          <div class="breakdown-row">
+            <span class="br-label"><span class="br-dot birdie"></span>Birdies</span>
+            <div class="br-bar-wrap"><div class="br-bar birdie-bar" id="bar-birdie"></div></div>
+            <span class="br-count" id="cnt-birdie">0</span>
+          </div>
+          <div class="breakdown-row">
+            <span class="br-label"><span class="br-dot par"></span>Pars</span>
+            <div class="br-bar-wrap"><div class="br-bar par-bar" id="bar-par"></div></div>
+            <span class="br-count" id="cnt-par">0</span>
+          </div>
+          <div class="breakdown-row">
+            <span class="br-label"><span class="br-dot bogey"></span>Bogeys</span>
+            <div class="br-bar-wrap"><div class="br-bar bogey-bar" id="bar-bogey"></div></div>
+            <span class="br-count" id="cnt-bogey">0</span>
+          </div>
+          <div class="breakdown-row">
+            <span class="br-label"><span class="br-dot double"></span>Doubles+</span>
+            <div class="br-bar-wrap"><div class="br-bar double-bar" id="bar-double"></div></div>
+            <span class="br-count" id="cnt-double">0</span>
+          </div>
+        </div>
+
+        <!Saisie stats par trou (GIR, putts, FIR) >
+        <div class="stats-col">
+          <div class="stats-col-title">Per-hole detail <span class="stats-hint">Log GIR, putts and fairways</span></div>
+          <div class="hole-stats-grid" id="hole-stats-grid">
+            <!-- generated by JS -->
+          </div>
+        </div>
+      </div>
+
+      <div class="stats-tip reveal">
+        <i class="fas fa-lightbulb"></i>
+        <span id="stats-tip-text">Play a round and log your scores to see your stats.</span>
+      </div>
+    </div>
+  </section>
+
+  <!BAG>
+  <section id="clubs" class="section-clubs">
+    <div class="container">
+      <div class="section-header light">
+        <span class="section-tag">Equipment</span>
+        <h2>My Bag</h2>
+      </div>
+      <div class="bag-tabs">
+        <button class="bag-tab active" onclick="switchTab(this,'tab-clubs')"><i class="fas fa-golf-ball"></i> Clubs</button>
+        <button class="bag-tab" onclick="switchTab(this,'tab-balls')"><i class="fas fa-circle"></i> Balls</button>
+        <button class="bag-tab" onclick="switchTab(this,'tab-rec')"><i class="fas fa-crosshairs"></i> Recommender</button>
+      </div>
+
+      <!CLUBS>
+      <div id="tab-clubs" class="tab-content active">
+        <div class="brand-row">
+          <label class="brand-label">Brand</label>
+          <div class="brand-chips">
+            <button class="chip active" onclick="selectBrand(this)">Titleist</button>
+            <button class="chip" onclick="selectBrand(this)">Callaway</button>
+            <button class="chip" onclick="selectBrand(this)">TaylorMade</button>
+            <button class="chip" onclick="selectBrand(this)">Ping</button>
+            <button class="chip" onclick="selectBrand(this)">Mizuno</button>
+            <button class="chip" onclick="selectBrand(this)">Cobra</button>
+            <button class="chip" onclick="selectBrand(this)">Cleveland</button>
+            <button class="chip" onclick="selectBrand(this)">Wilson</button>
+          </div>
+        </div>
+        <div id="club-brand-display" class="brand-display">Titleist — edit your average distances below</div>
+        <div class="clubs-grid" id="clubs-grid"></div>
+        <div class="accordion">
+          <button class="accordion-btn" onclick="toggleAccordion(this)">
+            <i class="fas fa-layer-group"></i> Club Series presets
+            <i class="fas fa-chevron-down acc-icon"></i>
+          </button>
+          <div class="accordion-body">
+            <div class="series-grid">
+              <div class="series-card reveal" onclick="selectSeries(this)"><div class="series-hd beginner">Beginner</div><ul><li>Driver, 3-Wood, 5-Wood</li><li>5–9 Iron, PW, SW</li><li>Forgiving cavity back</li></ul><span class="series-badge">8 clubs</span></div>
+              <div class="series-card reveal" onclick="selectSeries(this)"><div class="series-hd intermediate">Intermediate</div><ul><li>Driver, 3-Wood, Hybrid</li><li>4–9 Iron, PW, GW, SW</li><li>Mid cavity irons</li></ul><span class="series-badge">12 clubs</span></div>
+              <div class="series-card reveal" onclick="selectSeries(this)"><div class="series-hd advanced">Advanced</div><ul><li>Driver, 3-Wood, 5-Wood</li><li>3–9 Iron, PW, GW, SW, LW</li><li>Blade / muscle back</li></ul><span class="series-badge">14 clubs</span></div>
+              <div class="series-card reveal" onclick="selectSeries(this)"><div class="series-hd pro">Pro / Tour</div><ul><li>Full 14-club set</li><li>Custom fitted shafts</li><li>Forged blades, grinds</li></ul><span class="series-badge">14 clubs</span></div>
+            </div>
+            <div class="series-sel" id="series-sel" style="display:none"><i class="fas fa-check-circle"></i> Series: <strong id="series-sel-name">—</strong></div>
+          </div>
+        </div>
+      </div>
+
+      <!BALLS>
+      <div id="tab-balls" class="tab-content">
+        <div class="brand-row">
+          <label class="brand-label">Brand</label>
+          <div class="brand-chips">
+            <button class="chip active" onclick="selectBrand(this)">Titleist</button>
+            <button class="chip" onclick="selectBrand(this)">TaylorMade</button>
+            <button class="chip" onclick="selectBrand(this)">Callaway</button>
+            <button class="chip" onclick="selectBrand(this)">Bridgestone</button>
+            <button class="chip" onclick="selectBrand(this)">Srixon</button>
+            <button class="chip" onclick="selectBrand(this)">Volvik</button>
+          </div>
+        </div>
+        <div class="balls-grid">
+          <div class="ball-card reveal" onclick="selectBall(this)"><div class="ball-ico"><i class="fas fa-circle"></i></div><div class="ball-name">Pro V1</div><div class="ball-detail">3-piece · Urethane · Low spin</div><div class="ball-tags"><span>Distance</span><span>Control</span></div></div>
+          <div class="ball-card reveal" onclick="selectBall(this)"><div class="ball-ico"><i class="fas fa-circle"></i></div><div class="ball-name">Pro V1x</div><div class="ball-detail">3-piece · Urethane · High launch</div><div class="ball-tags"><span>Distance</span><span>High spin</span></div></div>
+          <div class="ball-card reveal" onclick="selectBall(this)"><div class="ball-ico"><i class="fas fa-circle"></i></div><div class="ball-name">AVX</div><div class="ball-detail">3-piece · Urethane · Low flight</div><div class="ball-tags"><span>Soft feel</span><span>Low spin</span></div></div>
+          <div class="ball-card reveal" onclick="selectBall(this)"><div class="ball-ico"><i class="fas fa-circle"></i></div><div class="ball-name">Tour Speed</div><div class="ball-detail">3-piece · Cast urethane</div><div class="ball-tags"><span>Speed</span><span>Value</span></div></div>
+          <div class="ball-card reveal" onclick="selectBall(this)"><div class="ball-ico"><i class="fas fa-circle"></i></div><div class="ball-name">NXT Tour</div><div class="ball-detail">2-piece · Ionomer cover</div><div class="ball-tags"><span>Durability</span><span>Mid feel</span></div></div>
+          <div class="ball-card reveal" onclick="selectBall(this)"><div class="ball-ico"><i class="fas fa-plus"></i></div><div class="ball-name">Custom</div><div class="ball-detail">Add your own ball</div><div class="ball-tags"><span>+ Custom</span></div></div>
+        </div>
+        <div class="ball-sel" id="ball-sel" style="display:none"><i class="fas fa-check-circle"></i><span>Selected: <strong id="ball-sel-name">—</strong></span><span class="ball-tip" id="ball-tip"></span></div>
+      </div>
+
+      <! RECOMMENDER>
+      <div id="tab-rec" class="tab-content">
+        <div class="rec-card">
+          <div class="rec-card-title"><i class="fas fa-crosshairs"></i> Smart Club Recommender</div>
+          <p class="rec-card-sub">Conditions pre-filled from Hole 1 — adjust and get your club.</p>
+          <div class="rec-grid">
+            <div class="inp-group"><label>Distance to pin (yds)</label><input type="number" id="rec-dist" value="218" min="0" max="350"></div>
+            <div class="inp-group"><label>Wind speed (mph)</label><input type="number" id="rec-wind" value="12" min="0" max="60"></div>
+            <div class="inp-group"><label>Wind direction</label><select id="rec-wind-dir"><option value="head" selected>Headwind</option><option value="tail">Tailwind</option><option value="cross">Crosswind</option><option value="none">No wind</option></select></div>
+            <div class="inp-group"><label>Elevation (ft)</label><input type="number" id="rec-elev" value="8" min="-60" max="60"></div>
+            <div class="inp-group"><label>Lie</label><select id="rec-lie"><option value="fairway" selected>Fairway</option><option value="rough">Rough</option><option value="tee">Tee</option><option value="bunker">Bunker</option></select></div>
+            <div class="inp-group"><label>Shot shape</label><select id="rec-shape"><option value="straight" selected>Straight</option><option value="draw">Draw</option><option value="fade">Fade</option></select></div>
+          </div>
+          <button class="btn-green" onclick="recommendClub()"><i class="fas fa-magic"></i> Get Recommendation</button>
+          <div class="rec-result" id="rec-result">
+            <div class="rec-main"><i class="fas fa-golf-ball"></i><div><div class="rec-club" id="rec-club-name">3-Wood</div><div class="rec-detail" id="rec-club-reason">Adjusted carry: 224 yds · Your 3-Wood: 215 yds</div></div></div>
+            <div class="rec-alt" id="rec-alt"><span>↑ More: Driver</span><span>↓ Less: 4-Iron</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!DISCOVER — UGOLF + FFG inspired>
+  <section id="discover" class="section-discover">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">On & Off the course</span>
+        <h2>Discover</h2>
+      </div>
+      <div class="discover-grid">
+
+        <!Find a course>
+        <div class="discover-card large reveal">
+          <div class="discover-card-img" style="background-image:url('images/photo7.jpg')"></div>
+          <div class="discover-card-body">
+            <div class="discover-icon"><i class="fas fa-map-location-dot"></i></div>
+            <h3>Find a Course</h3>
+            <p>Locate golf courses near you, filter by services and book your tee time.</p>
+            <div class="discover-links">
+              <a href="https://www.google.com/maps/search/golf+course" target="_blank" class="btn-green btn-sm"><i class="fas fa-map"></i> Google Maps</a>
+              <a href="https://leclub-golf.com/fr/" target="_blank" class="btn-ghost btn-sm"><i class="fas fa-flag"></i> LeClub Golf</a>
+              <a href="https://jouer.golf/golf-liste/" target="_blank" class="btn-ghost btn-sm"><i class="fas fa-list"></i> UGOLF</a>
+            </div>
+          </div>
+        </div>
+
+        <!Book green fee>
+        <div class="discover-card reveal">
+          <div class="discover-card-img" style="background-image:url('images/photo8.jpg')"></div>
+          <div class="discover-card-body">
+            <div class="discover-icon ticket"><i class="fas fa-ticket"></i></div>
+            <h3>Book a Green Fee</h3>
+            <p>Reserve your round online at 77 UGOLF courses across France and Europe.</p>
+            <div class="discover-links">
+              <a href="https://leclub-golf.com/fr/green-fees/" target="_blank" class="btn-green btn-sm"><i class="fas fa-arrow-right"></i> Book now</a>
+            </div>
+          </div>
+        </div>
+
+        <!Competitions>
+        <div class="discover-card reveal">
+          <div class="discover-card-img" style="background-image:url('images/photo9.jpg')"></div>
+          <div class="discover-card-body">
+            <div class="discover-icon comp"><i class="fas fa-trophy"></i></div>
+            <h3>Competitions</h3>
+            <p>Find local competitions, stablefords and scrambles through FFG and UGOLF.</p>
+            <div class="discover-links">
+              <a href="https://jouer.golf/actualites/" target="_blank" class="btn-green btn-sm"><i class="fas fa-calendar"></i> UGOLF events</a>
+              <a href="https://pages.ffgolf.org" target="_blank" class="btn-ghost btn-sm"><i class="fas fa-golf-ball"></i> FFG</a>
+            </div>
+          </div>
+        </div>
+
+        <!Weather>
+        <div class="discover-card reveal">
+          <div class="discover-card-img discover-card-img-wind"></div>
+          <div class="discover-card-body">
+            <div class="discover-icon wind"><i class="fas fa-wind"></i></div>
+            <h3>Wind & Weather</h3>
+            <p>Check live wind maps and forecasts before heading to the first tee.</p>
+            <div class="discover-links">
+              <a href="https://www.windy.com" target="_blank" class="btn-green btn-sm"><i class="fas fa-wind"></i> Windy.com</a>
+              <a href="https://www.meteofrance.com" target="_blank" class="btn-ghost btn-sm"><i class="fas fa-cloud-sun"></i> Météo France</a>
+            </div>
+          </div>
+        </div>
+
+        <!Rules>
+        <div class="discover-card reveal">
+          <div class="discover-card-img" style="background-image:url('images/photo10.jpg')"></div>
+          <div class="discover-card-body">
+            <div class="discover-icon rules"><i class="fas fa-book-open"></i></div>
+            <h3>Rules & Handicap</h3>
+            <p>Official rules of golf, handicap management and video tutorials.</p>
+            <div class="discover-links">
+              <a href="https://www.randa.org" target="_blank" class="btn-green btn-sm"><i class="fas fa-scroll"></i> R&A Rules</a>
+              <a href="https://www.ffgolf.org" target="_blank" class="btn-ghost btn-sm"><i class="fas fa-flag"></i> FFGolf</a>
+            </div>
+          </div>
+        </div>
+
+        <!Stats app Spider Golf >
+        <div class="discover-card reveal">
+          <div class="discover-card-img" style="background-image:url('images/photo11.jpg')"></div>
+          <div class="discover-card-body">
+            <div class="discover-icon spider"><i class="fas fa-chart-line"></i></div>
+            <h3>Spider Golf App</h3>
+            <p>Take your stats further with Spider Golf — 50+ analytics and coach tools.</p>
+            <div class="discover-links">
+              <a href="https://www.spidergolf.fr" target="_blank" class="btn-green btn-sm"><i class="fas fa-external-link-alt"></i> SpiderGolf</a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!PROFILE FORM >
+  <section id="profile" class="section-profile">
+    <div class="profile-header">
+      <div class="container">
+        <div class="profile-header-inner">
+          <div class="profile-header-text">
+            <span class="section-tag">Your profile</span>
+            <h2>Tell us about your game</h2>
+            <p>A few questions to personalise your Caddie experience — handicap, equipment and playing habits.</p>
+          </div>
+          <div class="profile-header-stats">
+            <div class="ph-stat"><span class="ph-num">6</span><span class="ph-lbl">Questions</span></div>
+            <div class="ph-sep"></div>
+            <div class="ph-stat"><span class="ph-num">&lt; 1 min</span><span class="ph-lbl">To complete</span></div>
+            <div class="ph-sep"></div>
+            <div class="ph-stat"><span class="ph-num"><span class="live-dot sm"></span> Live</span><span class="ph-lbl">Saved instantly</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="tf-wrapper">
+      <div data-tf-live="01KN2QNCMN3WGC97GAE1AD87P9"></div>
+    </div>
+  </section>
+
+  <!FOOTER>
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-inner">
+        <span class="footer-logo">⛳ CADDIE</span>
+        <nav class="footer-links">
+          <a href="#telemetry">Course</a>
+          <a href="#scorecard">Scorecard</a>
+          <a href="#stats">Stats</a>
+          <a href="#clubs">My Bag</a>
+          <a href="#discover">Discover</a>
+          <a href="https://leclub-golf.com/fr/green-fees/" target="_blank">Book ↗</a>
+          <a href="https://www.randa.org" target="_blank">Rules ↗</a>
+          <a href="#profile">My Profile</a>
+        </nav>
+        <span class="footer-copy">© 2026 Caddie · Made with Le Wagon</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+
+  // DATA
+  const HOLES = [
+    {hole:1,  par:4,yards:387,hcp:7,  dist:218,wind:'12 mph',wdir:'NW',elev:'+8 ft', flag:'Back',  club:'3-Wood'},
+    {hole:2,  par:3,yards:165,hcp:17, dist:165,wind:'10 mph',wdir:'NW',elev:'0 ft',  flag:'Middle',club:'7-Iron'},
+    {hole:3,  par:5,yards:524,hcp:1,  dist:310,wind:'8 mph', wdir:'W', elev:'+12 ft',flag:'Front', club:'Driver'},
+    {hole:4,  par:4,yards:412,hcp:3,  dist:245,wind:'15 mph',wdir:'SW',elev:'-5 ft', flag:'Back',  club:'3-Wood'},
+    {hole:5,  par:4,yards:378,hcp:9,  dist:195,wind:'6 mph', wdir:'E', elev:'+3 ft', flag:'Middle',club:'5-Iron'},
+    {hole:6,  par:3,yards:188,hcp:15, dist:188,wind:'11 mph',wdir:'N', elev:'+10 ft',flag:'Front', club:'6-Iron'},
+    {hole:7,  par:4,yards:395,hcp:5,  dist:220,wind:'12 mph',wdir:'NW',elev:'+8 ft', flag:'Back',  club:'3-Wood'},
+    {hole:8,  par:5,yards:548,hcp:11, dist:330,wind:'5 mph', wdir:'SE',elev:'-8 ft', flag:'Middle',club:'Driver'},
+    {hole:9,  par:4,yards:402,hcp:13, dist:235,wind:'9 mph', wdir:'SW',elev:'+5 ft', flag:'Front', club:'3-Wood'},
+    {hole:10, par:4,yards:415,hcp:4,  dist:248,wind:'14 mph',wdir:'NW',elev:'+9 ft', flag:'Back',  club:'3-Wood'},
+    {hole:11, par:3,yards:172,hcp:16, dist:172,wind:'7 mph', wdir:'N', elev:'+6 ft', flag:'Middle',club:'8-Iron'},
+    {hole:12, par:5,yards:531,hcp:2,  dist:295,wind:'10 mph',wdir:'W', elev:'+15 ft',flag:'Front', club:'Driver'},
+    {hole:13, par:4,yards:389,hcp:8,  dist:210,wind:'8 mph', wdir:'SW',elev:'+2 ft', flag:'Back',  club:'4-Iron'},
+    {hole:14, par:4,yards:423,hcp:6,  dist:260,wind:'13 mph',wdir:'NW',elev:'+11 ft',flag:'Middle',club:'3-Wood'},
+    {hole:15, par:3,yards:161,hcp:18, dist:161,wind:'9 mph', wdir:'E', elev:'0 ft',  flag:'Front', club:'9-Iron'},
+    {hole:16, par:5,yards:512,hcp:10, dist:285,wind:'6 mph', wdir:'S', elev:'-4 ft', flag:'Back',  club:'Driver'},
+    {hole:17, par:4,yards:398,hcp:14, dist:230,wind:'11 mph',wdir:'NW',elev:'+7 ft', flag:'Middle',club:'3-Wood'},
+    {hole:18, par:4,yards:435,hcp:12, dist:270,wind:'16 mph',wdir:'NW',elev:'+14 ft',flag:'Back',  club:'3-Wood'}
+  ];
+  const CLUBS = [
+    {name:'Driver',avg:245},{name:'3-Wood',avg:215},{name:'5-Wood',avg:200},
+    {name:'Hybrid 3',avg:205},{name:'4-Iron',avg:185},{name:'5-Iron',avg:175},
+    {name:'6-Iron',avg:165},{name:'7-Iron',avg:155},{name:'8-Iron',avg:140},
+    {name:'9-Iron',avg:130},{name:'PW',avg:115},{name:'GW',avg:100},
+    {name:'SW',avg:90},{name:'LW',avg:70}
+  ];
+  const BALL_TIPS={
+    'Pro V1':'Best for: control around the green, consistent distance.',
+    'Pro V1x':'Best for: high ball flight, extra distance off the tee.',
+    'AVX':'Best for: low spin, soft feel, penetrating flight.',
+    'Tour Speed':'Best for: all-round performance at a lower price.',
+    'NXT Tour':'Best for: durability and comfortable mid feel.',
+    'Custom':'Enter your ball details in your profile.'
+  };
+
+  let clubDist = CLUBS.map(c=>c.avg);
+  let scores   = new Array(18).fill(null);
+  // Per-hole detail stats: {gir, putts, fir}
+  let holeStats = Array.from({length:18},()=>({gir:null,putts:null,fir:null}));
+  let currentMode = 'flash';
+
+  // RENDER — FLASH MODE (Spider Golf style)
+  function renderFlash() {
+    const grid = document.getElementById('flash-mode');
+    grid.innerHTML = '';
+    HOLES.forEach((h,i) => {
+      const s    = scores[i];
+      const diff = s!==null ? s-h.par : null;
+      let dc='';
+      if(diff!==null){
+        if(diff<=-2)dc='eagle'; else if(diff===-1)dc='birdie';
+        else if(diff===0)dc='par'; else if(diff===1)dc='bogey'; else dc='double';
+      }
+      grid.innerHTML += `
+        <div class="flash-hole ${dc}" id="fh-${i}">
+          <div class="fh-num">H${h.hole}</div>
+          <div class="fh-par">Par ${h.par}</div>
+          <div class="fh-score-row">
+            <button class="fh-btn minus" onclick="flashAdj(${i},-1)"><i class="fas fa-minus"></i></button>
+            <span class="fh-score">${s!==null?s:'—'}</span>
+            <button class="fh-btn plus"  onclick="flashAdj(${i},+1)"><i class="fas fa-plus"></i></button>
+          </div>
+          <div class="fh-diff">${diff!==null?(diff===0?'E':diff>0?'+'+diff:String(diff)):'·'}</div>
+        </div>`;
+    });
+  }
+  function flashAdj(i, delta) {
+    const par = HOLES[i].par;
+    const cur = scores[i] !== null ? scores[i] : par;
+    const next = Math.max(1, Math.min(15, cur + delta));
+    scores[i] = next;
+    renderFlash();
+    renderTable();
+    updateMeta();
+    updateStats();
+  }
+
+  // RENDER — TABLE MODE
+  function renderTable() {
+    const tbody = document.getElementById('sc-body');
+    if(!tbody) return;
+    tbody.innerHTML='';
+    HOLES.forEach((h,i)=>{
+      const s=scores[i]; const diff=s!==null?s-h.par:null;
+      let dc='',ds='—';
+      if(diff!==null){
+        if(diff<=-2){dc='eagle';ds=String(diff);}
+        else if(diff===-1){dc='birdie';ds='-1';}
+        else if(diff===0){dc='par';ds='E';}
+        else if(diff===1){dc='bogey';ds='+1';}
+        else{dc='double';ds='+'+diff;}
+      }
+      tbody.innerHTML+=`<tr class="${i%2===0?'even':''}">
+        <td class="hcell">${h.hole}</td><td>${h.par}</td><td>${h.yards}</td><td>${h.hcp}</td>
+        <td><input type="number" class="score-inp" min="1" max="15"
+             value="${s!==null?s:''}" placeholder="—"
+             onchange="updateScore(${i},this.value)"></td>
+        <td><span class="dbadge ${dc}">${ds}</span></td></tr>`;
+    });
+  }
+
+  function updateMeta() {
+    let total=0,totalPar=0,front=0,back=0,fPar=0,bPar=0,played=0;
+    HOLES.forEach((h,i)=>{
+      const s=scores[i];
+      if(s!==null){
+        total+=s;totalPar+=h.par;played++;
+        if(i<9){front+=s;fPar+=h.par;}else{back+=s;bPar+=h.par;}
+      }
+    });
+    const vp=total-totalPar;
+    document.getElementById('sc-total').textContent=played>0?total:'—';
+    const vpEl=document.getElementById('sc-vspar');
+    vpEl.textContent=played>0?(vp>=0?'+'+vp:String(vp)):'—';
+    vpEl.className='sc-val'+(vp<0?' under':vp>0?' over':'');
+    if(played>0){
+      document.getElementById('sc-summary').style.display='grid';
+      document.getElementById('sum-front').textContent=front>0?`${front} (${front-fPar>=0?'+':''}${front-fPar})`:'—';
+      document.getElementById('sum-back').textContent=back>0?`${back} (${back-bPar>=0?'+':''}${back-bPar})`:'—';
+      document.getElementById('sum-total').textContent=total;
+      document.getElementById('sum-vspar').textContent=(vp>=0?'+':'')+vp;
+    }
+  }
+
+  // STATS — Spider Golf inspired
+  function updateStats() {
+    const played = scores.filter(s=>s!==null);
+    if(played.length===0){
+      ['stat-avg','stat-gir','stat-putts','stat-fairways'].forEach(id=>document.getElementById(id).textContent='—');
+      ['eagle','birdie','par','bogey','double'].forEach(t=>{
+        document.getElementById('cnt-'+t).textContent='0';
+        document.getElementById('bar-'+t).style.width='0%';
+      });
+      document.getElementById('stats-tip-text').textContent='Play a round and log your scores to see your stats.';
+      return;
+    }
+    // Scoring average
+    const total=scores.reduce((a,s)=>s!==null?a+s:a,0);
+    const totalPar=HOLES.slice(0,played.length).reduce((a,h)=>a+h.par,0);
+    document.getElementById('stat-avg').textContent=(total/played.length).toFixed(1);
+
+    // Score breakdown
+    let counts={eagle:0,birdie:0,par:0,bogey:0,double:0};
+    HOLES.forEach((h,i)=>{
+      const s=scores[i]; if(s===null)return;
+      const d=s-h.par;
+      if(d<=-2)counts.eagle++; else if(d===-1)counts.birdie++;
+      else if(d===0)counts.par++; else if(d===1)counts.bogey++;
+      else counts.double++;
+    });
+    const n=played.length;
+    Object.keys(counts).forEach(t=>{
+      document.getElementById('cnt-'+t).textContent=counts[t];
+      document.getElementById('bar-'+t).style.width=(counts[t]/n*100)+'%';
+    });
+
+    // GIR from holeStats
+    const girData=holeStats.filter((_,i)=>scores[i]!==null&&holeStats[i].gir!==null);
+    if(girData.length>0){
+      const girPct=Math.round(girData.filter(s=>s.gir).length/girData.length*100);
+      document.getElementById('stat-gir').textContent=girPct+'%';
+    }else document.getElementById('stat-gir').textContent='—%';
+
+    const puttData=holeStats.filter((_,i)=>scores[i]!==null&&holeStats[i].putts!==null);
+    if(puttData.length>0){
+      const avgP=(puttData.reduce((a,s)=>a+s.putts,0)/puttData.length).toFixed(1);
+      document.getElementById('stat-putts').textContent=avgP;
+    }else document.getElementById('stat-putts').textContent='—';
+
+    const firData=holeStats.filter((_,i)=>scores[i]!==null&&holeStats[i].fir!==null&&HOLES[i].par>=4);
+    if(firData.length>0){
+      const firPct=Math.round(firData.filter(s=>s.fir).length/firData.length*100);
+      document.getElementById('stat-fairways').textContent=firPct+'%';
+    }else document.getElementById('stat-fairways').textContent='—%';
+
+    // Tip
+    const tips=[
+      counts.double>3?'Too many doubles — focus on course management, not hero shots.':'',
+      counts.birdie>2?'Nice birdie count! Keep attacking par-5s in two.':'',
+      counts.par===n?'All pars — solid round. Push for some birdies next time.':'',
+      total-totalPar<-2?'Under par — excellent round!':''
+    ].filter(Boolean);
+    document.getElementById('stats-tip-text').textContent=tips[0]||`${played.length} holes played. Score: ${total} (${total-totalPar>=0?'+':''}${total-totalPar} vs par).`;
+  }
+
+  function renderHoleStatsGrid() {
+    const g=document.getElementById('hole-stats-grid');
+    g.innerHTML='';
+    HOLES.forEach((h,i)=>{
+      const s=scores[i];
+      g.innerHTML+=`<div class="hsg-row ${s!==null?'played':''}">
+        <span class="hsg-num">${h.hole}</span>
+        <span class="hsg-par">P${h.par}</span>
+        <button class="hsg-btn gir ${holeStats[i].gir===true?'on':holeStats[i].gir===false?'off':''}"
+          title="GIR" onclick="toggleStat(${i},'gir')">GIR</button>
+        <div class="hsg-putts">
+          <button class="hsg-mini" onclick="adjPutts(${i},-1)">−</button>
+          <span class="hsg-putt-val">${holeStats[i].putts!==null?holeStats[i].putts:'·'}</span>
+          <button class="hsg-mini" onclick="adjPutts(${i},+1)">+</button>
+        </div>
+        <button class="hsg-btn fir ${h.par>=4?(holeStats[i].fir===true?'on':holeStats[i].fir===false?'off':''):'na'}"
+          title="Fairway in Reg" onclick="${h.par>=4?'toggleStat('+i+',\'fir\')':''}">FIR</button>
+      </div>`;
+    });
+  }
+
+  function toggleStat(i,key){
+    const cur=holeStats[i][key];
+    holeStats[i][key]=cur===null?true:cur===true?false:null;
+    renderHoleStatsGrid();updateStats();
+  }
+  function adjPutts(i,d){
+    const cur=holeStats[i].putts!==null?holeStats[i].putts:2;
+    holeStats[i].putts=Math.max(0,Math.min(10,cur+d));
+    renderHoleStatsGrid();updateStats();
+  }
+
+  // EVENTS
+  function updateScore(i,v){scores[i]=v?parseInt(v):null;renderFlash();updateMeta();updateStats();}
+  function resetScores(){
+    scores=new Array(18).fill(null);
+    holeStats=Array.from({length:18},()=>({gir:null,putts:null,fir:null}));
+    renderFlash();renderTable();updateMeta();updateStats();renderHoleStatsGrid();
+    document.getElementById('sc-summary').style.display='none';
+    document.getElementById('sc-hint').style.display='flex';
+  }
+  function saveRound(){
+    const c=document.getElementById('sc-course').value||'Unknown';
+    const t=scores.filter(s=>s!==null).reduce((a,b)=>a+b,0);
+    alert(`Round saved!\n${c} — Total: ${t||'—'}`);
+  }
+  function exportRound(){
+    const c=document.getElementById('sc-course').value||'Course';
+    const t=scores.filter(s=>s!==null).reduce((a,b)=>a+b,0);
+    const vp=t-HOLES.slice(0,scores.filter(s=>s!==null).length).reduce((a,h)=>a+h.par,0);
+    const text=`⛳ Caddie Round\n${c} — ${new Date().toLocaleDateString()}\nTotal: ${t||'—'} (${vp>=0?'+':''}${vp||0} vs par)`;
+    if(navigator.share){navigator.share({title:'My Round',text});}
+    else{navigator.clipboard.writeText(text).then(()=>alert('Result copied to clipboard!'));}
+  }
+
+  function setMode(mode){
+    currentMode=mode;
+    document.getElementById('flash-mode').style.display=mode==='flash'?'grid':'none';
+    document.getElementById('detail-mode').style.display=mode==='detail'?'block':'none';
+    document.getElementById('btn-flash').classList.toggle('active',mode==='flash');
+    document.getElementById('btn-detail').classList.toggle('active',mode==='detail');
+    if(mode==='detail')renderTable();
+  }
+
+  function selectHole(btn,n){
+    document.querySelectorAll('.hbtn').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    const h=HOLES[n-1];
+    document.getElementById('map-hole-title').textContent='Hole '+h.hole;
+    document.getElementById('map-hole-sub').textContent='Par '+h.par+' — '+h.yards+' yds';
+    document.getElementById('t-dist').textContent=h.dist;
+    document.getElementById('t-wind').textContent=h.wind+' '+h.wdir;
+    document.getElementById('t-elev').textContent=h.elev;
+    document.getElementById('t-club').textContent=h.club;
+    document.getElementById('t-flag').textContent=h.flag;
+    document.getElementById('svg-wind-speed').textContent=h.wind;
+    document.getElementById('svg-wind-dir').textContent=h.wdir;
+  }
+
+  function selectBrand(btn){
+    btn.closest('.brand-chips').querySelectorAll('.chip').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    const d=document.getElementById('club-brand-display');
+    if(d)d.textContent=btn.textContent.trim()+' — edit your average distances below';
+  }
+  function selectBall(card){
+    document.querySelectorAll('.ball-card').forEach(c=>c.classList.remove('active'));
+    card.classList.add('active');
+    const name=card.querySelector('.ball-name').textContent;
+    const sel=document.getElementById('ball-sel');
+    sel.style.display='flex';
+    document.getElementById('ball-sel-name').textContent=name;
+    document.getElementById('ball-tip').textContent=BALL_TIPS[name]||'';
+  }
+  function selectSeries(card){
+    document.querySelectorAll('.series-card').forEach(c=>c.classList.remove('active'));
+    card.classList.add('active');
+    const name=card.querySelector('.series-hd').textContent;
+    const sel=document.getElementById('series-sel');
+    sel.style.display='flex';
+    document.getElementById('series-sel-name').textContent=name;
+  }
+  function recommendClub(){
+    const dist=parseInt(document.getElementById('rec-dist').value)||0;
+    const wind=parseInt(document.getElementById('rec-wind').value)||0;
+    const dir=document.getElementById('rec-wind-dir').value;
+    const elev=parseInt(document.getElementById('rec-elev').value)||0;
+    const lie=document.getElementById('rec-lie').value;
+    let adj=dist;
+    if(dir==='head')adj+=wind*0.55; else if(dir==='tail')adj-=wind*0.4; else if(dir==='cross')adj+=wind*0.15;
+    adj+=elev*0.3;
+    if(lie==='rough')adj-=8; if(lie==='bunker')adj-=15;
+    let best=0,bestDiff=Infinity;
+    CLUBS.forEach((c,i)=>{const d=Math.abs(clubDist[i]-adj);if(d<bestDiff){bestDiff=d;best=i;}});
+    const alt1=best>0?CLUBS[best-1].name:null;
+    const alt2=best<CLUBS.length-1?CLUBS[best+1].name:null;
+    document.getElementById('rec-result').style.display='block';
+    document.getElementById('rec-club-name').textContent=CLUBS[best].name;
+    document.getElementById('rec-club-reason').textContent=`Adjusted carry: ${Math.round(adj)} yds · Your ${CLUBS[best].name}: ${clubDist[best]} yds`;
+    document.getElementById('rec-alt').innerHTML=(alt1?`<span>↑ More: ${alt1}</span>`:'')+( alt2?`<span>↓ Less: ${alt2}</span>`:'');
+  }
+  function switchTab(btn,id){
+    document.querySelectorAll('.bag-tab').forEach(b=>b.classList.remove('active'));
+    document.querySelectorAll('.tab-content').forEach(c=>c.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById(id).classList.add('active');
+  }
+  function toggleAccordion(btn){
+    const body=btn.nextElementSibling;
+    body.classList.toggle('open');
+    btn.querySelector('.acc-icon').style.transform=body.classList.contains('open')?'rotate(180deg)':'';
+  }
+  function renderClubs(){
+    const g=document.getElementById('clubs-grid');g.innerHTML='';
+    CLUBS.forEach((c,i)=>{
+      g.innerHTML+=`<div class="club-card reveal">
+        <div class="club-name">${c.name}</div>
+        <div class="club-dist-wrap">
+          <input type="number" class="club-dist-inp" value="${clubDist[i]}" min="0" max="350" onchange="clubDist[${i}]=parseInt(this.value)||0">
+          <span class="club-unit">yds</span>
+        </div>
+      </div>`;
+    });
+    document.querySelectorAll('.club-card.reveal').forEach(el=>obs.observe(el));
+  }
+
+  // Typeform submit → retour accueil
+  window.addEventListener('message', function(e) {
+    if (e.data && typeof e.data === 'object' && e.data.type === 'form-submit') {
+      setTimeout(function() {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }, 2500);
+    }
+  });
+
+  // Sommaire overlay
+  const somBtn=document.getElementById('sommaire-btn');
+  const somOverlay=document.getElementById('sommaire-overlay');
+  const sbLabel=document.getElementById('sb-label');
+  somBtn.addEventListener('click',()=>{
+    const open=somOverlay.classList.toggle('open');
+    somBtn.classList.toggle('active',open);
+    sbLabel.textContent=open?'Close':'Menu';
+    document.body.style.overflow=open?'hidden':'';
+  });
+  function closeSommaire(){
+    somOverlay.classList.remove('open');
+    somBtn.classList.remove('active');
+    sbLabel.textContent='Menu';
+    document.body.style.overflow='';
+  }
+  // Fermer au clic sur le fond
+  somOverlay.addEventListener('click',e=>{ if(e.target===somOverlay)closeSommaire(); });
+  // Fermer à Escape
+  document.addEventListener('keydown',e=>{ if(e.key==='Escape')closeSommaire(); });
+
+  // Navbar scroll
+  const navbar=document.getElementById('navbar');
+  window.addEventListener('scroll',()=>navbar.classList.toggle('scrolled',window.scrollY>60));
+
+  // Progress bar
+  window.addEventListener('scroll',()=>{
+    const pct=window.scrollY/(document.body.scrollHeight-window.innerHeight)*100;
+    document.getElementById('progress-bar').style.width=Math.min(pct,100)+'%';
+  });
+
+  // Mobile nav active
+  const mnavItems=document.querySelectorAll('.mnav-item');
+  window.addEventListener('scroll',()=>{
+    const ids=['hero','scorecard','stats','clubs','discover','profile'];
+    let cur='hero';
+    ids.forEach(id=>{const el=document.getElementById(id);if(el&&window.scrollY>=el.offsetTop-100)cur=id;});
+    mnavItems.forEach((item,i)=>item.classList.toggle('active',ids[i]===cur));
+  });
+
+  // Scroll reveal
+  const obs=new IntersectionObserver(es=>{
+    es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible');});
+  },{threshold:0.07});
+  document.querySelectorAll('.reveal,.toc-card,.tele-panel,.ball-card,.series-card,.kpi-card,.discover-card').forEach(el=>obs.observe(el));
+
+  // Init
+  document.getElementById('sc-date').textContent=new Date().toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
+  renderFlash();
+  renderClubs();
+  renderHoleStatsGrid();
+  recommendClub();
+  </script>
+</body>
+</html>
